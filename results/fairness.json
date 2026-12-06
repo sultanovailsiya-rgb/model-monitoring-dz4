@@ -1,0 +1,18 @@
+{
+  "male": {
+    "n": 199,
+    "f1_bad": 0.6095,
+    "accuracy": 0.794,
+    "approval_rate": 0.7487,
+    "true_bad_rate": 0.2764
+  },
+  "female": {
+    "n": 101,
+    "f1_bad": 0.5625,
+    "accuracy": 0.7228,
+    "approval_rate": 0.7129,
+    "true_bad_rate": 0.3465
+  },
+  "demographic_parity_diff": 0.0358,
+  "equal_opportunity_diff": 0.0417
+}

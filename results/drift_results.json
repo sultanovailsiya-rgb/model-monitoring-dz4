@@ -1,0 +1,125 @@
+{
+  "drift_share": 0.6,
+  "columns": [
+    {
+      "column": "duration",
+      "method": "K-S p_value",
+      "p_value": 0.008796514008179978,
+      "drift_detected": true
+    },
+    {
+      "column": "credit_amount",
+      "method": "K-S p_value",
+      "p_value": 0.08653526213287875,
+      "drift_detected": false
+    },
+    {
+      "column": "age",
+      "method": "K-S p_value",
+      "p_value": 1.3715173865693296e-10,
+      "drift_detected": true
+    },
+    {
+      "column": "checking_status",
+      "method": "chi-square p_value",
+      "p_value": 1.2867717494976932e-17,
+      "drift_detected": true
+    },
+    {
+      "column": "credit_history",
+      "method": "chi-square p_value",
+      "p_value": 5.388468244366056e-09,
+      "drift_detected": true
+    },
+    {
+      "column": "purpose",
+      "method": "chi-square p_value",
+      "p_value": 8.488613641180464e-06,
+      "drift_detected": true
+    },
+    {
+      "column": "savings_status",
+      "method": "chi-square p_value",
+      "p_value": 0.0015347164682801935,
+      "drift_detected": true
+    },
+    {
+      "column": "employment",
+      "method": "chi-square p_value",
+      "p_value": 0.015468007770992364,
+      "drift_detected": true
+    },
+    {
+      "column": "installment_commitment",
+      "method": "chi-square p_value",
+      "p_value": 0.00862885242380262,
+      "drift_detected": true
+    },
+    {
+      "column": "other_parties",
+      "method": "chi-square p_value",
+      "p_value": 0.09990440732102315,
+      "drift_detected": false
+    },
+    {
+      "column": "residence_since",
+      "method": "chi-square p_value",
+      "p_value": 3.345506257400685e-05,
+      "drift_detected": true
+    },
+    {
+      "column": "property_magnitude",
+      "method": "chi-square p_value",
+      "p_value": 0.12059800018450324,
+      "drift_detected": false
+    },
+    {
+      "column": "other_payment_plans",
+      "method": "chi-square p_value",
+      "p_value": 0.00023961196507415815,
+      "drift_detected": true
+    },
+    {
+      "column": "housing",
+      "method": "chi-square p_value",
+      "p_value": 0.5369011962223644,
+      "drift_detected": false
+    },
+    {
+      "column": "existing_credits",
+      "method": "chi-square p_value",
+      "p_value": 0.0001850166566360355,
+      "drift_detected": true
+    },
+    {
+      "column": "job",
+      "method": "chi-square p_value",
+      "p_value": 0.05538291166021488,
+      "drift_detected": false
+    },
+    {
+      "column": "num_dependents",
+      "method": "Z-test p_value",
+      "p_value": 0.9688222707515532,
+      "drift_detected": false
+    },
+    {
+      "column": "own_telephone",
+      "method": "Z-test p_value",
+      "p_value": 0.20947211832298018,
+      "drift_detected": false
+    },
+    {
+      "column": "foreign_worker",
+      "method": "Z-test p_value",
+      "p_value": 0.9049226161417534,
+      "drift_detected": false
+    },
+    {
+      "column": "target",
+      "method": "Z-test p_value",
+      "p_value": 0.0,
+      "drift_detected": true
+    }
+  ]
+}
