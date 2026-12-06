@@ -1,0 +1,11 @@
+groups:
+  - name: model-quality
+    rules:
+      - alert: ModelF1Low
+        expr: model_f1_score{dataset="current"} < ignoring(dataset) model_f1_threshold
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Macro F1 модели упал ниже порога"
+          description: "Macro F1 на текущей партии ({{ $value }}) ниже порога 0.65 — модель деградировала, нужна проверка данных и переобучение."
