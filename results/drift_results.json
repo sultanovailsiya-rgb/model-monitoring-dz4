@@ -34,7 +34,7 @@
     {
       "column": "purpose",
       "method": "chi-square p_value",
-      "p_value": 8.488613641180464e-06,
+      "p_value": 8.488613641180496e-06,
       "drift_detected": true
     },
     {
@@ -58,7 +58,7 @@
     {
       "column": "other_parties",
       "method": "chi-square p_value",
-      "p_value": 0.09990440732102315,
+      "p_value": 0.09990440732102314,
       "drift_detected": false
     },
     {

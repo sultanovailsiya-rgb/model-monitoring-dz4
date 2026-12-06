@@ -7807,9 +7807,9 @@ a.anchor-link {
 <ol>
 <li>загружаю датасет credit-g (1000 заявок, 20 признаков);</li>
 <li>обучаю модель CatBoost и снимаю эталонные метрики;</li>
-<li>сымитирую дрейв данных: сдвиг возраста на +5 лет и изменение распределения
+<li>сымитирую дрейф данных: сдвиг возраста на +5 лет и изменение распределения
 целевых классов (доля bad растёт до 70%);</li>
-<li>запускаю Evidently и нахожу дрейв по столбцам;</li>
+<li>запускаю Evidently и нахожу дрейф по столбцам;</li>
 <li>считаю fairness (справедливость модели) по полу клиента;</li>
 <li>экспортирую F1 в Prometheus и настраиваю алерт на деградацию качества.</li>
 </ol>
@@ -8281,11 +8281,11 @@ CatBoost. Снимаю метрики: F1 по классам и усреднё�
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-%D0%A1%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B4%D1%80%D0%B5%D0%B9%D0%B2%D0%B0">3. Симуляция дрейва<a class="anchor-link" href="#3.-%D0%A1%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B4%D1%80%D0%B5%D0%B9%D0%B2%D0%B0">¶</a></h2><p>Беру тестовую партию как «эталонную» (так её видела модель при обучении) и
+<h2 id="3.-%D0%A1%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B4%D1%80%D0%B5%D0%B9%D1%84%D0%B0">3. Симуляция дрейфа<a class="anchor-link" href="#3.-%D0%A1%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B4%D1%80%D0%B5%D0%B9%D1%84%D0%B0">¶</a></h2><p>Беру тестовую партию как «эталонную» (так её видела модель при обучении) и
 собираю из неё «текущую» партию, как будто данные пришли в продакшен:</p>
 <ul>
-<li>дрейв 1: возраст всех клиентов сдвинут на +5 лет;</li>
-<li>дрейв 2: распределение целевых классов изменено — доля bad растёт с 30%
+<li>дрейф 1: возраст всех клиентов сдвинут на +5 лет;</li>
+<li>дрейф 2: распределение целевых классов изменено — доля bad растёт с 30%
 до 70% (плохие случаи повторяются с возвратом).</li>
 </ul>
 <p>Оба изменения я делаю сознательно, чтобы потом проверить, найдёт ли их
@@ -8306,10 +8306,10 @@ Evidently и как это отразится на метриках модели
 
 <span class="n">current</span> <span class="o">=</span> <span class="n">ref_batch</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="c1"># дрейв 1: сдвиг возраста на +5 лет</span>
+<span class="c1"># дрейф 1: сдвиг возраста на +5 лет</span>
 <span class="n">current</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">5</span>
 
-<span class="c1"># дрейв 2: меняю распределение целевых классов, доля bad = 70%</span>
+<span class="c1"># дрейф 2: меняю распределение целевых классов, доля bad = 70%</span>
 <span class="n">good</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="n">current</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
 <span class="n">bad</span> <span class="o">=</span> <span class="n">current</span><span class="p">[</span><span class="n">current</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">want_bad</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">good</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">)</span>
@@ -8383,7 +8383,7 @@ Evidently и как это отразится на метриках модели
 <span class="k">with</span> <span class="n">drifted_path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">drifted</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
-<span class="n">compare</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"эталон"</span><span class="p">:</span> <span class="n">baseline</span><span class="p">,</span> <span class="s2">"после дрейва"</span><span class="p">:</span> <span class="n">drifted</span><span class="p">})</span>
+<span class="n">compare</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"эталон"</span><span class="p">:</span> <span class="n">baseline</span><span class="p">,</span> <span class="s2">"после дрейфа"</span><span class="p">:</span> <span class="n">drifted</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Метрики модели на эталонной и текущей партии:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">compare</span><span class="p">)</span>
 </pre></div>
@@ -8399,7 +8399,7 @@ Evidently и как это отразится на метриках модели
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Метрики модели на эталонной и текущей партии:
-          эталон  после дрейва
+          эталон  после дрейфа
 f1_bad    0.5917        0.6554
 f1_good   0.8399        0.5836
 f1_macro  0.7158        0.6195
@@ -8465,7 +8465,7 @@ p-value: если оно меньше 0.05, распределение стол�
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Доля дрейфующих столбцов: </span><span class="si">{</span><span class="n">drift_share</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Столбцы, где дрейв найден (p-value &lt; 0.05):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Столбцы, где дрейф найден (p-value &lt; 0.05):"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">drift_df</span><span class="p">[</span><span class="n">drift_df</span><span class="p">[</span><span class="s2">"drift_detected"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Столбцы без дрейфа:"</span><span class="p">)</span>
@@ -8484,7 +8484,7 @@ p-value: если оно меньше 0.05, распределение стол�
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Доля дрейфующих столбцов: 60%
 
-Столбцы, где дрейв найден (p-value &lt; 0.05):
+Столбцы, где дрейф найден (p-value &lt; 0.05):
                 column             method      p_value  drift_detected
                 target     Z-test p_value 0.000000e+00            True
        checking_status chi-square p_value 1.286772e-17            True
@@ -8649,7 +8649,7 @@ Equal opportunity (равенство возможностей), разница 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-F1-%D0%B2-Prometheus">6. Экспорт F1 в Prometheus<a class="anchor-link" href="#6.-%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-F1-%D0%B2-Prometheus">¶</a></h2><p>Эталонное качество (macro F1) и качество после дрейва я выгружаю в
+<h2 id="6.-%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-F1-%D0%B2-Prometheus">6. Экспорт F1 в Prometheus<a class="anchor-link" href="#6.-%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-F1-%D0%B2-Prometheus">¶</a></h2><p>Эталонное качество (macro F1) и качество после дрейфа я выгружаю в
 <code>results/metrics_for_prometheus.json</code> — из этого файла их берёт скрипт
 <code>exporter.py</code> и отдаёт Prometheus по HTTP. Порог алерта — 0.65: это
 допустимое снижение от эталонного macro F1 (см. README). Если macro F1 на
@@ -8676,7 +8676,7 @@ Equal opportunity (равенство возможностей), разница 
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Метрики для Prometheus (macro F1):"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  эталон:        "</span><span class="p">,</span> <span class="n">baseline</span><span class="p">[</span><span class="s2">"f1_macro"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"  после дрейва:  "</span><span class="p">,</span> <span class="n">drifted</span><span class="p">[</span><span class="s2">"f1_macro"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  после дрейфа:  "</span><span class="p">,</span> <span class="n">drifted</span><span class="p">[</span><span class="s2">"f1_macro"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  порог алерта:  "</span><span class="p">,</span> <span class="n">prometheus_metrics</span><span class="p">[</span><span class="s2">"threshold"</span><span class="p">])</span>
 </pre></div>
 </div>
@@ -8692,7 +8692,7 @@ Equal opportunity (равенство возможностей), разница 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Метрики для Prometheus (macro F1):
   эталон:         0.7158
-  после дрейва:   0.6195
+  после дрейфа:   0.6195
   порог алерта:   0.65
 </pre>
 </div>
@@ -8707,13 +8707,13 @@ Equal opportunity (равенство возможностей), разница 
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%D1%8B">Выводы<a class="anchor-link" href="#%D0%92%D1%8B%D0%B2%D0%BE%D0%B4%D1%8B">¶</a></h2><ol>
-<li><strong>Дрейв воспроизведён и найден.</strong> Сдвиг возраста на +5 лет Evidently видит
+<li><strong>Дрейф воспроизведён и найден.</strong> Сдвиг возраста на +5 лет Evidently видит
 (K-S, p-value ~1e-10), изменение распределения целевых классов — тоже
 (Z-тест, p-value ≈ 0). Всего дрейфует 12 из 20 столбцов (60%): вместе с
 целевой переменной сдвинулись и признаки, характерные для плохих заявок
 (checking_status, credit_history, purpose и другие). Это ожидаемо: я меняла
 состав партии, а не только один признак.</li>
-<li><strong>Качество модели после дрейва снизилось.</strong> Macro F1: 0.7158 → 0.6195,
+<li><strong>Качество модели после дрейфа снизилось.</strong> Macro F1: 0.7158 → 0.6195,
 accuracy (доля правильных ответов): 0.7700 → 0.6229. При этом F1 для класса
 bad вырос (0.5917 → 0.6554), а для good упал (0.8399 → 0.5836) — так
 работает сдвиг доли классов. Macro F1 это учитывает, поэтому именно он
@@ -8728,7 +8728,7 @@ bad вырос (0.5917 → 0.6554), а для good упал (0.8399 → 0.5836) 
 женщин выше (0.35 против 0.28).</li>
 <li><strong>F1 выгружен в Prometheus, алерт настроен.</strong> <code>exporter.py</code> отдаёт метрики
 по HTTP, Prometheus их собирает, правило <code>ModelF1Low</code> срабатывает при
-macro F1 ниже порога 0.65. После дрейва macro F1 = 0.6195, поэтому алерт
+macro F1 ниже порога 0.65. После дрейфа macro F1 = 0.6195, поэтому алерт
 переходит в состояние FIRING — это видно на слайдах и скриншотах.</li>
 </ol>
 </div>
